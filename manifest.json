@@ -2,13 +2,13 @@
   "name": "Dungeon Vault",
   "version": "2.1.0",
   "manifest_version": 1,
-  "description": "Ponte externa por links para o GM no Owlbear Rodeo.",
+  "description": "Ponte externa por links para o GM no Owlbear Rodeo",
   "action": {
     "title": "Dungeon Vault",
-    "icon": "/icon.svg",
-    "popover": "/index.html",
-    "height": 720,
-    "width": 460
+    "icon": "./icon.svg",
+    "popover": "./index.html",
+    "height": 540,
+    "width": 380
   },
-  "background_url": "/background.html"
+  "background_url": "./background.html"
 }
