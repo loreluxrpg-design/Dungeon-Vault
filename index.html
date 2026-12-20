@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dungeon Vault</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12px;
+        font-family: system-ui, sans-serif;
+        background: #15161f;
+        color: #f3f4f6;
+      }
+      input, select, button {
+        width: 100%;
+        margin-top: 6px;
+        margin-bottom: 10px;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #2e3244;
+        background: #1e2130;
+        color: #f3f4f6;
+        box-sizing: border-box;
+      }
+      button {
+        background: #7c5cff;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      .row > * {
+        flex: 1;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        margin-bottom: 6px;
+        border-radius: 8px;
+        background: #1e2130;
+      }
+      li button {
+        width: auto;
+        margin: 0;
+        padding: 6px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 style="margin-top:0;">Dungeon Vault</h2>
+    <p id="status">A verificar permissão de GM...</p>
+
+    <div id="gm-panel" style="display:none;">
+      <label for="asset-name">Nome do ativo</label>
+      <input id="asset-name" type="text" placeholder="Ex.: Mapa da Taverna" />
+
+      <label for="asset-url">URL externa (imagem, GIF ou vídeo)</label>
+      <input id="asset-url" type="url" placeholder="https://..." />
+
+      <div class="row">
+        <div>
+          <label for="asset-layer">Camada</label>
+          <select id="asset-layer">
+            <option value="MAP">Mapa</option>
+            <option value="PROP">Adereço</option>
+            <option value="CHARACTER">Personagem</option>
+            <option value="MOUNT">Montaria</option>
+            <option value="ATTACHMENT">Anexo</option>
+            <option value="NOTE">Nota</option>
+            <option value="TEXT">Texto</option>
+            <option value="RULER">Régua</option>
+            <option value="DRAWING">Desenho</option>
+            <option value="FOG">Névoa</option>
+            <option value="POINTER">Ponteiro</option>
+          </select>
+        </div>
+        <div>
+          <label for="asset-dpi">DPI / Escala</label>
+          <input id="asset-dpi" type="number" value="150" min="1" />
+        </div>
+      </div>
+
+      <button id="save-asset" type="button">Guardar no cofre</button>
+
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <input id="brush-mode" type="checkbox" style="width:auto;margin:0;" />
+        Modo pincel (posicionar ao clicar no cofre)
+      </label>
+
+      <div class="row">
+        <button id="export-json" type="button">Exportar JSON</button>
+        <button id="import-btn" type="button">Importar JSON</button>
+      </div>
+      <input id="import-file" type="file" accept="application/json" style="display:none;" />
+
+      <ul id="asset-list"></ul>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
